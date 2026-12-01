@@ -353,7 +353,6 @@
   const geoGlobe = document.getElementById('bureau-geo-globe');
   const geoBubblesWrap = document.getElementById('geo-bubbles');
   const geoLinesSvg = document.getElementById('geo-bubbles-lines');
-  const geoCloseBtn = document.getElementById('geo-bubbles-close');
   const geoCities = document.querySelectorAll('.bureau-geo__item[data-city], .bureau-geo__pin[data-city]');
 
   if (geoGlobe && geoBubblesWrap && geoCities.length) {
@@ -464,7 +463,6 @@
       selectedCity = null;
       geoBubblesWrap.innerHTML = '';
       if (geoLinesSvg) geoLinesSvg.innerHTML = '';
-      if (geoCloseBtn) geoCloseBtn.hidden = true;
       geoGlobe.classList.remove('has-bubbles');
       syncHighlight();
     };
@@ -478,7 +476,6 @@
       }
       selectedCity = city;
       geoGlobe.classList.add('has-bubbles');
-      if (geoCloseBtn) geoCloseBtn.hidden = false;
 
       geoBubblesWrap.innerHTML = items.map((item) => `
         <a class="bureau-geo__bubble" href="${item.href}" style="left: ${item.x}%; top: ${item.y}%;">
@@ -524,13 +521,6 @@
         }
       });
     });
-
-    if (geoCloseBtn) {
-      geoCloseBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        closeBubbles();
-      });
-    }
 
     document.addEventListener('click', (e) => {
       if (!selectedCity) return;
