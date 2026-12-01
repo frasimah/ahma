@@ -29,6 +29,13 @@
   });
   closeDrawerTriggers.forEach((el) => el.addEventListener('click', () => setDrawerOpen(false)));
 
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  navDrawer?.querySelectorAll('.nav-drawer__links a').forEach((link) => {
+    if (link.getAttribute('href') === currentPage) {
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+
   // 3. Lightbox (counter + "Без затемнения" mode per 712:190)
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
@@ -60,6 +67,9 @@
     if (lightboxCounter) {
       lightboxCounter.textContent = `${formatNum(activeIndex + 1)} / ${formatNum(lightboxTriggers.length)}`;
     }
+    const single = lightboxTriggers.length <= 1;
+    if (lightboxPrev) lightboxPrev.hidden = single;
+    if (lightboxNext) lightboxNext.hidden = single;
     applyNoDimMode(item.dataset.lightboxNoDim === 'true');
   };
 
@@ -75,6 +85,7 @@
     if (!lightbox) return;
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImg?.removeAttribute('src');
     document.body.style.overflow = '';
   };
 
@@ -90,11 +101,21 @@
   lightboxPrev?.addEventListener('click', () => showLightboxImage(activeIndex - 1));
   lightboxNext?.addEventListener('click', () => showLightboxImage(activeIndex + 1));
 
+  lightbox?.addEventListener('click', (event) => {
+    if (
+      event.target === lightbox ||
+      event.target.classList.contains('lightbox__stage') ||
+      event.target.classList.contains('lightbox__figure')
+    ) {
+      closeLightbox();
+    }
+  });
+
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       if (navDrawer?.classList.contains('is-open')) setDrawerOpen(false);
       if (lightbox?.classList.contains('is-open')) closeLightbox();
-    } else if (lightbox?.classList.contains('is-open')) {
+    } else if (lightbox?.classList.contains('is-open') && lightboxTriggers.length > 1) {
       if (event.key === 'ArrowLeft') showLightboxImage(activeIndex - 1);
       if (event.key === 'ArrowRight') showLightboxImage(activeIndex + 1);
     }
@@ -206,7 +227,11 @@
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.dataset.projectsFilter || 'all';
-        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
         feedCards.forEach((card) => {
           const visible = filter === 'all' || card.dataset.projectCat === filter;
           card.classList.toggle('is-hidden', !visible);
@@ -215,6 +240,8 @@
           const anyVisible = Array.from(pair.children).some((c) => !c.classList.contains('is-hidden'));
           pair.classList.toggle('is-hidden', !anyVisible);
         });
+        window.ScrollTrigger?.refresh();
+        window.__AHMA_LENIS__?.resize();
       });
     });
   }
@@ -258,7 +285,7 @@
                   ${img.noDim ? 'data-lightbox-no-dim="true"' : ''}
                   aria-label="Увеличить: ${img.caption}"
                 >
-                  <img src="${img.src}" alt="${img.caption}" loading="lazy" />
+                  <img decoding="async" src="${img.src}" alt="${img.caption}" loading="lazy" />
                 </button>
               </figure>`
             )
@@ -276,7 +303,7 @@
               ${img.noDim ? 'data-lightbox-no-dim="true"' : ''}
               aria-label="Увеличить: ${img.caption}"
             >
-              <img src="${img.src}" alt="${img.caption}" loading="lazy" />
+              <img decoding="async" src="${img.src}" alt="${img.caption}" loading="lazy" />
             </button>
           </figure>`;
       })
@@ -300,7 +327,7 @@
           data-lightbox-caption="${project.title}"
           aria-label="Открыть обложку проекта: ${project.title}"
         >
-          <img src="${project.hero}" alt="${project.title}" />
+          <img decoding="async" src="${project.hero}" alt="${project.title}" />
         </button>
         <div class="case-hero__vignette" aria-hidden="true"></div>
       </section>
@@ -347,14 +374,14 @@
           meta: '8 резиденций · 1,6 га',
           thumb: 'assets/pages/cover-nahimovskoe.webp',
           href: 'project.html?id=nahimovskoe',
-          x: 18, y: 21
+          x: 24, y: 21
         },
         {
           title: 'Эко-отель 4★ в Карелии',
           meta: 'Карелия · отель и виллы',
           thumb: 'assets/pages/cover-karelia.webp',
           href: 'project.html?id=karelia',
-          x: 16, y: 39
+          x: 22, y: 39
         }
       ],
       msk: [
@@ -401,16 +428,18 @@
       });
     };
 
+    const geoMapArea = geoGlobe.querySelector('.bureau-geo__map-area') || geoGlobe;
+
     const drawLines = () => {
       if (!geoLinesSvg) return;
       geoLinesSvg.innerHTML = '';
       if (!selectedCity || window.innerWidth <= 760) return;
 
-      const pin = geoGlobe.querySelector(`.bureau-geo__pin[data-city="${selectedCity}"] .bureau-geo__pin-dot`);
+      const pin = geoMapArea.querySelector(`.bureau-geo__pin[data-city="${selectedCity}"] .bureau-geo__pin-dot`);
       const bubbles = geoBubblesWrap.querySelectorAll('.bureau-geo__bubble');
       if (!pin || !bubbles.length) return;
 
-      const gRect = geoGlobe.getBoundingClientRect();
+      const gRect = geoMapArea.getBoundingClientRect();
       const pRect = pin.getBoundingClientRect();
       const x1 = pRect.left - gRect.left + pRect.width / 2;
       const y1 = pRect.top - gRect.top + pRect.height / 2;

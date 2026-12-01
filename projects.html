@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Проекты — АХМА</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="description" content="Портфолио архитектурного бюро АХМА: частные виллы и загородные резиденции, коттеджные посёлки, отели и курорты." />
+  <meta property="og:title" content="Проекты — АХМА" />
+  <meta property="og:description" content="Частные виллы, резиденции, отели и курорты от архитектурного бюро АХМА." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="pages.css" />
 </head>
@@ -34,12 +36,12 @@
         </button>
       </div>
       <ul class="nav-drawer__links">
-        <li><a href="bureau.html">Бюро</a></li>
-        <li><a href="method.html">Метод</a></li>
-        <li><a href="projects.html">Проекты</a></li>
-        <li><a href="ahma-dom.html">АХМА ДОМ</a></li>
-        <li><a href="media.html">Медиа</a></li>
-        <li><a href="index.html#contact">Контакты</a></li>
+        <li><a href="bureau.html" data-close-drawer>Бюро</a></li>
+        <li><a href="method.html" data-close-drawer>Метод</a></li>
+        <li><a href="projects.html" data-close-drawer>Проекты</a></li>
+        <li><a href="ahma-dom.html" data-close-drawer>АХМА ДОМ</a></li>
+        <li><a href="media.html" data-close-drawer>Медиа</a></li>
+        <li><a href="index.html#contact" data-close-drawer>Контакты</a></li>
       </ul>
       <div class="nav-drawer__footer">
         <div class="nav-drawer__contacts">
@@ -60,12 +62,12 @@
     </section>
 
     <section class="container" aria-label="Каталог проектов">
-      <div class="projects-page__filters" role="tablist" aria-label="Категории проектов">
-        <button type="button" class="projects-page__filter is-active" data-projects-filter="all">Все</button>
-        <button type="button" class="projects-page__filter" data-projects-filter="villas">Виллы и дома</button>
-        <button type="button" class="projects-page__filter" data-projects-filter="public">Общественная функция</button>
+      <nav class="projects-page__filters" aria-label="Категории проектов">
+        <button type="button" class="projects-page__filter is-active" data-projects-filter="all" aria-pressed="true">Все</button>
+        <button type="button" class="projects-page__filter" data-projects-filter="villas" aria-pressed="false">Виллы и дома</button>
+        <button type="button" class="projects-page__filter" data-projects-filter="public" aria-pressed="false">Общественная функция</button>
         <a href="ahma-dom.html" class="projects-page__filter">АХМА ДОМ</a>
-      </div>
+      </nav>
 
       <div class="projects-feed">
         <a href="project.html?id=bolshoe-ozero" class="projects-feed__card projects-feed__card--wide" data-project-cat="villas">
@@ -126,6 +128,7 @@
         <a href="bureau.html">Бюро</a>
         <a href="method.html">Метод</a>
         <a href="projects.html">Проекты</a>
+        <a href="ahma-dom.html">АХМА ДОМ</a>
         <a href="media.html">Медиа</a>
         <a href="index.html#contact">Контакты</a>
       </nav>

@@ -262,6 +262,12 @@
   overflow: visible;
 }
 
+.bureau-geo__map-area {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
 .bureau-geo__sphere {
   position: absolute;
   inset: 0;
@@ -409,7 +415,6 @@
 
 .bureau-geo__item {
   cursor: pointer;
-  transition: opacity 0.25s var(--ease);
 }
 
 .bureau-geo__item.is-active .bureau-geo__dot {
@@ -516,14 +521,15 @@
 
 .media-top {
   display: grid;
-  grid-template-columns: minmax(0, 560px) minmax(0, 560px);
-  justify-content: space-between;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: start;
   padding-bottom: clamp(56px, 6.25vw, 120px);
 }
 
 .media-news-list {
   border-top: 1px solid var(--border);
+  max-width: 640px;
 }
 
 .media-news-item {
@@ -614,7 +620,7 @@
    Page: Запись / Новость (article.html)
    ========================================================================== */
 .article-hero {
-  padding-top: clamp(112px, 8.5vw, 160px);
+  padding-top: clamp(36px, 3.5vw, 64px);
   padding-bottom: clamp(32px, 3.125vw, 56px);
   display: flex;
   flex-direction: column;
@@ -1035,6 +1041,16 @@
   gap: 6px;
 }
 
+.ahmadom-title {
+  text-transform: uppercase;
+}
+
+.ahmadom-note {
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--muted);
+}
+
 /* ==========================================================================
    Inner Pages Responsive Breakpoints
    ========================================================================== */
@@ -1050,6 +1066,10 @@
 
   .media-top {
     grid-template-columns: 1fr;
+  }
+
+  .media-news-list {
+    max-width: none;
   }
 
   .media-news-preview {
@@ -1107,6 +1127,13 @@
   }
 
   .projects-feed__card--wide,
+  .projects-feed__card--half {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+
   .case-gallery__wide {
     aspect-ratio: 4 / 3;
   }
@@ -1117,10 +1144,15 @@
     aspect-ratio: auto;
   }
 
-  .bureau-geo__sphere {
+  .bureau-geo__map-area {
     position: relative;
     width: 100%;
     aspect-ratio: 1;
+  }
+
+  .bureau-geo__sphere {
+    position: absolute;
+    inset: 0;
   }
 
   .bureau-geo__lines {
@@ -1162,5 +1194,24 @@
   .bureau-geo__close {
     top: 8px;
     right: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .bureau-geo__pin {
+    padding: 10px;
+  }
+
+  .bureau-geo__pin-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .bureau-geo__pin-label {
+    display: none;
+  }
+
+  .bureau-geo__pin.is-active .bureau-geo__pin-label {
+    display: inline-block;
   }
 }

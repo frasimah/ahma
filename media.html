@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Медиа — АХМА</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="description" content="Новости, события, выставки и статьи архитектурного бюро АХМА об архитектуре, материалах, ландшафте и скрытой инженерии." />
+  <meta property="og:title" content="Медиа — АХМА" />
+  <meta property="og:description" content="Новости, выставки и статьи архитектурного бюро АХМА." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="pages.css" />
 </head>
@@ -34,12 +36,12 @@
         </button>
       </div>
       <ul class="nav-drawer__links">
-        <li><a href="bureau.html">Бюро</a></li>
-        <li><a href="method.html">Метод</a></li>
-        <li><a href="projects.html">Проекты</a></li>
-        <li><a href="ahma-dom.html">АХМА ДОМ</a></li>
-        <li><a href="media.html">Медиа</a></li>
-        <li><a href="index.html#contact">Контакты</a></li>
+        <li><a href="bureau.html" data-close-drawer>Бюро</a></li>
+        <li><a href="method.html" data-close-drawer>Метод</a></li>
+        <li><a href="projects.html" data-close-drawer>Проекты</a></li>
+        <li><a href="ahma-dom.html" data-close-drawer>АХМА ДОМ</a></li>
+        <li><a href="media.html" data-close-drawer>Медиа</a></li>
+        <li><a href="index.html#contact" data-close-drawer>Контакты</a></li>
       </ul>
       <div class="nav-drawer__footer">
         <div class="nav-drawer__contacts">
@@ -169,6 +171,7 @@
         <a href="bureau.html">Бюро</a>
         <a href="method.html">Метод</a>
         <a href="projects.html">Проекты</a>
+        <a href="ahma-dom.html">АХМА ДОМ</a>
         <a href="media.html">Медиа</a>
         <a href="index.html#contact">Контакты</a>
       </nav>
@@ -178,22 +181,6 @@
       </a>
     </div>
   </footer>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр материала">
-    <div class="lightbox__top">
-      <span class="lightbox__counter" id="lightbox-counter">01 / 06</span>
-      <div class="lightbox__controls">
-        <label class="lightbox__mode-toggle"><input type="checkbox" id="lightbox-no-dim-toggle" /><span>Без затемнения</span></label>
-        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Закрыть просмотр">×</button>
-      </div>
-    </div>
-    <div class="lightbox__stage">
-      <button type="button" class="lightbox__zone lightbox__zone--prev" id="lightbox-prev" aria-label="Предыдущее фото"><span class="lightbox__arrow" aria-hidden="true">←</span></button>
-      <figure class="lightbox__figure"><img decoding="async" src="" alt="" id="lightbox-img" /></figure>
-      <button type="button" class="lightbox__zone lightbox__zone--next" id="lightbox-next" aria-label="Следующее фото"><span class="lightbox__arrow" aria-hidden="true">→</span></button>
-    </div>
-    <div class="lightbox__bottom"><p class="lightbox__caption" id="lightbox-caption"></p></div>
-  </div>
 
   <script src="vendor/lenis.min.js"></script>
   <script src="vendor/gsap.min.js"></script>

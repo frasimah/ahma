@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Бюро — АХМА</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="description" content="Архитектурное бюро АХМА. Соединяем архитектурное видение с опытом реализации частных резиденций, поселков и общественных объектов." />
+  <meta property="og:title" content="Бюро — АХМА" />
+  <meta property="og:description" content="АХМА соединяет архитектурное видение с опытом реализации." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="pages.css" />
 </head>
@@ -34,12 +36,12 @@
         </button>
       </div>
       <ul class="nav-drawer__links">
-        <li><a href="bureau.html">Бюро</a></li>
-        <li><a href="method.html">Метод</a></li>
-        <li><a href="projects.html">Проекты</a></li>
-        <li><a href="ahma-dom.html">АХМА ДОМ</a></li>
-        <li><a href="media.html">Медиа</a></li>
-        <li><a href="index.html#contact">Контакты</a></li>
+        <li><a href="bureau.html" data-close-drawer>Бюро</a></li>
+        <li><a href="method.html" data-close-drawer>Метод</a></li>
+        <li><a href="projects.html" data-close-drawer>Проекты</a></li>
+        <li><a href="ahma-dom.html" data-close-drawer>АХМА ДОМ</a></li>
+        <li><a href="media.html" data-close-drawer>Медиа</a></li>
+        <li><a href="index.html#contact" data-close-drawer>Контакты</a></li>
       </ul>
       <div class="nav-drawer__footer">
         <div class="nav-drawer__contacts">
@@ -153,26 +155,28 @@
       </div>
 
       <div class="bureau-geo__globe" id="bureau-geo-globe">
-        <div class="bureau-geo__sphere">
-          <img decoding="async" src="assets/pages/bureau-globe.webp" alt="География проектов АХМА на карте мира" loading="lazy" />
+        <div class="bureau-geo__map-area">
+          <div class="bureau-geo__sphere">
+            <img decoding="async" src="assets/pages/bureau-globe.webp" alt="География проектов АХМА на карте мира" loading="lazy" />
+          </div>
+          <svg class="bureau-geo__lines" id="geo-bubbles-lines" aria-hidden="true"></svg>
+          <button type="button" class="bureau-geo__pin" data-city="spb" style="left: 41.5%; top: 30.5%;" aria-label="Санкт-Петербург" aria-expanded="false">
+            <span class="bureau-geo__pin-dot"></span>
+            <span class="bureau-geo__pin-label">Санкт-Петербург</span>
+          </button>
+          <button type="button" class="bureau-geo__pin" data-city="msk" style="left: 44.5%; top: 35.5%;" aria-label="Москва" aria-expanded="false">
+            <span class="bureau-geo__pin-dot"></span>
+            <span class="bureau-geo__pin-label">Москва</span>
+          </button>
+          <button type="button" class="bureau-geo__pin" data-city="rnd" style="left: 43.5%; top: 42.5%;" aria-label="Ростов-на-Дону" aria-expanded="false">
+            <span class="bureau-geo__pin-dot"></span>
+            <span class="bureau-geo__pin-label">Ростов-на-Дону</span>
+          </button>
+          <button type="button" class="bureau-geo__pin" data-city="bali" style="left: 82.5%; top: 71.5%;" aria-label="Бали" aria-expanded="false">
+            <span class="bureau-geo__pin-dot"></span>
+            <span class="bureau-geo__pin-label">Бали</span>
+          </button>
         </div>
-        <svg class="bureau-geo__lines" id="geo-bubbles-lines" aria-hidden="true"></svg>
-        <button type="button" class="bureau-geo__pin" data-city="spb" style="left: 41.5%; top: 30.5%;" aria-label="Санкт-Петербург" aria-expanded="false">
-          <span class="bureau-geo__pin-dot"></span>
-          <span class="bureau-geo__pin-label">Санкт-Петербург</span>
-        </button>
-        <button type="button" class="bureau-geo__pin" data-city="msk" style="left: 44.5%; top: 35.5%;" aria-label="Москва" aria-expanded="false">
-          <span class="bureau-geo__pin-dot"></span>
-          <span class="bureau-geo__pin-label">Москва</span>
-        </button>
-        <button type="button" class="bureau-geo__pin" data-city="rnd" style="left: 43.5%; top: 42.5%;" aria-label="Ростов-на-Дону" aria-expanded="false">
-          <span class="bureau-geo__pin-dot"></span>
-          <span class="bureau-geo__pin-label">Ростов-на-Дону</span>
-        </button>
-        <button type="button" class="bureau-geo__pin" data-city="bali" style="left: 82.5%; top: 71.5%;" aria-label="Бали" aria-expanded="false">
-          <span class="bureau-geo__pin-dot"></span>
-          <span class="bureau-geo__pin-label">Бали</span>
-        </button>
         <div class="bureau-geo__bubbles" id="geo-bubbles" aria-live="polite"></div>
         <button type="button" class="bureau-geo__close" id="geo-bubbles-close" aria-label="Свернуть проекты" hidden>× Свернуть</button>
       </div>
@@ -188,6 +192,7 @@
         <a href="bureau.html">Бюро</a>
         <a href="method.html">Метод</a>
         <a href="projects.html">Проекты</a>
+        <a href="ahma-dom.html">АХМА ДОМ</a>
         <a href="media.html">Медиа</a>
         <a href="index.html#contact">Контакты</a>
       </nav>
@@ -202,14 +207,14 @@
     <div class="lightbox__top">
       <span class="lightbox__counter" id="lightbox-counter">01 / 05</span>
       <div class="lightbox__controls">
-        <label class="lightbox__mode-toggle"><input type="checkbox" id="lightbox-no-dim-toggle" /><span>Без затемнения</span></label>
-        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Закрыть просмотр">×</button>
+        <label class="lightbox__mode-toggle"><input type="checkbox" id="lightbox-no-dim-toggle" /><span class="lightbox__checkbox" aria-hidden="true"></span><span>Без затемнения</span></label>
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Закрыть просмотр"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 3.5L14.5 14.5M14.5 3.5L3.5 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></button>
       </div>
     </div>
     <div class="lightbox__stage">
-      <button type="button" class="lightbox__zone lightbox__zone--prev" id="lightbox-prev" aria-label="Предыдущее фото"><span class="lightbox__arrow" aria-hidden="true">←</span></button>
-      <figure class="lightbox__figure"><img decoding="async" src="" alt="" id="lightbox-img" /></figure>
-      <button type="button" class="lightbox__zone lightbox__zone--next" id="lightbox-next" aria-label="Следующее фото"><span class="lightbox__arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="lightbox__zone lightbox__zone--prev" id="lightbox-prev" aria-label="Предыдущее фото"><span class="lightbox__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M14.5 9H3.5M3.5 9L8 4.5M3.5 9L8 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
+      <figure class="lightbox__figure"><img decoding="async" alt="" id="lightbox-img" /></figure>
+      <button type="button" class="lightbox__zone lightbox__zone--next" id="lightbox-next" aria-label="Следующее фото"><span class="lightbox__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.5 9H14.5M14.5 9L10 4.5M14.5 9L10 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
     </div>
     <div class="lightbox__bottom"><p class="lightbox__caption" id="lightbox-caption"></p></div>
   </div>

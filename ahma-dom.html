@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>АХМА ДОМ — Архитектура, продуманная заранее</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="description" content="АХМА ДОМ — готовая архитектурная основа с персональной адаптацией к вашему участку, скрытой инженерией и предсказуемым бюджетом от 18 млн ₽." />
+  <meta property="og:title" content="АХМА ДОМ — Архитектура, продуманная заранее" />
+  <meta property="og:description" content="Готовая архитектурная основа с персональной адаптацией к участку и образу жизни." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="pages.css" />
 </head>
@@ -34,12 +36,12 @@
         </button>
       </div>
       <ul class="nav-drawer__links">
-        <li><a href="bureau.html">Бюро</a></li>
-        <li><a href="method.html">Метод</a></li>
-        <li><a href="projects.html">Проекты</a></li>
-        <li><a href="ahma-dom.html">АХМА ДОМ</a></li>
-        <li><a href="media.html">Медиа</a></li>
-        <li><a href="index.html#contact">Контакты</a></li>
+        <li><a href="bureau.html" data-close-drawer>Бюро</a></li>
+        <li><a href="method.html" data-close-drawer>Метод</a></li>
+        <li><a href="projects.html" data-close-drawer>Проекты</a></li>
+        <li><a href="ahma-dom.html" data-close-drawer>АХМА ДОМ</a></li>
+        <li><a href="media.html" data-close-drawer>Медиа</a></li>
+        <li><a href="index.html#contact" data-close-drawer>Контакты</a></li>
       </ul>
       <div class="nav-drawer__footer">
         <div class="nav-drawer__contacts">
@@ -66,7 +68,7 @@
       <div class="ahmadom-section">
         <div class="ahmadom-block">
           <p class="section-eyebrow">Архитектура, продуманная заранее</p>
-          <h1 class="display-heading" style="text-transform: uppercase;">АХМА дом</h1>
+          <h1 class="display-heading ahmadom-title">АХМА дом</h1>
           <p class="body-copy">Вам не придется месяцами выбирать между десятками планировок, материалов и технических решений.</p>
           <p class="body-copy">Архитектура, конструктив, инженерия и интерьер уже согласованы между собой. Вы принимаете только те решения, которые действительно делают дом вашим.</p>
         </div>
@@ -189,7 +191,7 @@
             <span class="action-link__icon" aria-hidden="true"><img decoding="async" src="assets/arrow-icon.svg" alt="" width="18" height="18" /></span>
             <span>Получить предварительную оценку</span>
           </a>
-          <p style="font-size: 14px; color: #9e9e9e; line-height: 20px;">
+          <p class="ahmadom-note">
             Первая консультация поможет понять возможности участка, подходящую конфигурацию дома и ориентировочный бюджет реализации.
           </p>
         </div>
@@ -206,6 +208,7 @@
         <a href="bureau.html">Бюро</a>
         <a href="method.html">Метод</a>
         <a href="projects.html">Проекты</a>
+        <a href="ahma-dom.html">АХМА ДОМ</a>
         <a href="media.html">Медиа</a>
         <a href="index.html#contact">Контакты</a>
       </nav>
@@ -220,14 +223,14 @@
     <div class="lightbox__top">
       <span class="lightbox__counter" id="lightbox-counter">01 / 07</span>
       <div class="lightbox__controls">
-        <label class="lightbox__mode-toggle"><input type="checkbox" id="lightbox-no-dim-toggle" /><span>Без затемнения</span></label>
-        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Закрыть просмотр">×</button>
+        <label class="lightbox__mode-toggle"><input type="checkbox" id="lightbox-no-dim-toggle" /><span class="lightbox__checkbox" aria-hidden="true"></span><span>Без затемнения</span></label>
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Закрыть просмотр"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 3.5L14.5 14.5M14.5 3.5L3.5 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></button>
       </div>
     </div>
     <div class="lightbox__stage">
-      <button type="button" class="lightbox__zone lightbox__zone--prev" id="lightbox-prev" aria-label="Предыдущее фото"><span class="lightbox__arrow" aria-hidden="true">←</span></button>
-      <figure class="lightbox__figure"><img decoding="async" src="" alt="" id="lightbox-img" /></figure>
-      <button type="button" class="lightbox__zone lightbox__zone--next" id="lightbox-next" aria-label="Следующее фото"><span class="lightbox__arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="lightbox__zone lightbox__zone--prev" id="lightbox-prev" aria-label="Предыдущее фото"><span class="lightbox__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M14.5 9H3.5M3.5 9L8 4.5M3.5 9L8 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
+      <figure class="lightbox__figure"><img decoding="async" alt="" id="lightbox-img" /></figure>
+      <button type="button" class="lightbox__zone lightbox__zone--next" id="lightbox-next" aria-label="Следующее фото"><span class="lightbox__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.5 9H14.5M14.5 9L10 4.5M14.5 9L10 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
     </div>
     <div class="lightbox__bottom"><p class="lightbox__caption" id="lightbox-caption"></p></div>
   </div>

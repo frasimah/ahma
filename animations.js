@@ -24,6 +24,7 @@
       wheelMultiplier: 0.95,
       touchMultiplier: 1.2
     });
+    window.__AHMA_LENIS__ = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -54,6 +55,7 @@
   const thumbSlot = document.getElementById('intro-thumb-slot');
   const introHeadline = document.getElementById('intro-headline');
   const scrollHint = document.getElementById('hero-scroll-hint');
+  const soundBtn = document.getElementById('hero-sound-btn');
   const header = document.getElementById('site-header');
 
   if (scrollTrack && stickyStage && heroMorph && thumbSlot) {
@@ -94,10 +96,9 @@
         scrub: 0.55,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          if (!header) return;
           const p = self.progress;
-          header.classList.toggle('is-dark-ink', p > 0.16);
-          header.classList.toggle('is-scrolled', p >= 0.98);
+          header?.classList.toggle('is-dark-ink', p > 0.16);
+          soundBtn?.classList.toggle('is-dark', p > 0.16);
         }
       }
     });
@@ -195,24 +196,30 @@
     '.editorial-hero .section-eyebrow, .editorial-hero .display-xl, .editorial-hero .lead-copy, .page-title-block h1, .projects-page__filters'
   );
   if (pageEntranceTargets.length) {
-    gsap.from(pageEntranceTargets, {
-      y: 28,
-      opacity: 0,
-      duration: 0.9,
-      stagger: 0.09,
-      ease: 'power3.out',
-      force3D: true
-    });
+    gsap.fromTo(
+      pageEntranceTargets,
+      { y: 24, opacity: 0, force3D: true },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.9,
+        stagger: 0.09,
+        ease: 'power3.out',
+        force3D: true,
+        clearProps: 'opacity,transform'
+      }
+    );
   }
 
   // =========================================================================
   // 3. Zero-Flicker Subtle Scrubbed Parallax on Architectural Photography
-  //    (images stay opacity: 1 at all times so peeking edges never blink)
+  //    (images stay opacity: 1 at all times; floor plans excluded)
   // =========================================================================
   const parallaxFrames = document.querySelectorAll(
     '.project-wide, .method__visual, .projects-feed__card--wide, .case-gallery__wide, .bureau-gallery__wide'
   );
   parallaxFrames.forEach((frame) => {
+    if (frame.classList.contains('case-gallery__plan-item')) return;
     const img = frame.querySelector('img');
     if (!img || img.classList.contains('project-detail__sculpt-img')) return;
     gsap.fromTo(
@@ -240,19 +247,25 @@
     document.querySelectorAll(containerSelector).forEach((container) => {
       const items = container.querySelectorAll(childSelector);
       if (!items.length) return;
-      gsap.from(items, {
-        y: opts.y ?? 22,
-        opacity: 0,
-        duration: opts.duration ?? 0.8,
-        stagger: opts.stagger ?? 0.08,
+      const fromVars = { y: opts.y ?? 22, force3D: true };
+      const toVars = {
+        y: 0,
+        duration: opts.duration ?? 0.75,
+        stagger: opts.stagger ?? 0.07,
         ease: 'power3.out',
         force3D: true,
+        clearProps: opts.noOpacity ? 'transform' : 'opacity,transform',
         scrollTrigger: {
           trigger: container,
-          start: opts.start ?? 'top 88%',
+          start: opts.start ?? 'top 90%',
           once: true
         }
-      });
+      };
+      if (!opts.noOpacity) {
+        fromVars.opacity = 0;
+        toVars.opacity = 1;
+      }
+      gsap.fromTo(items, fromVars, toVars);
     });
   };
 
@@ -267,12 +280,12 @@
   animateStaggerGroup('.method-principles', '.method-principle', { y: 26, stagger: 0.09 });
   animateStaggerGroup('.bureau-quote__box', '.bureau-quote__mark, .display-md, .bureau-quote__author', { y: 24, stagger: 0.1 });
   animateStaggerGroup('.bureau-geo__info', '.bureau-geo__head, .bureau-geo__sub, .bureau-geo__item', { y: 18, stagger: 0.07 });
-  animateStaggerGroup('.media-news-list', '.media-news-item', { y: 20, stagger: 0.08 });
+  animateStaggerGroup('.media-news-list', '.media-news-item', { y: 18, stagger: 0.08, noOpacity: true });
   animateStaggerGroup('.case-overview', '.display-heading, .case-specs__row, .case-concept', { y: 20, stagger: 0.07 });
   animateStaggerGroup('.ahmadom-section', '.ahmadom-block', { y: 22, stagger: 0.1 });
 
   // =========================================================================
-  // 5. Left Menu Drawer Stagger Micro-animation
+  // 5. Left Menu Drawer Stagger Micro-animation & Lenis Anchor Sync
   // =========================================================================
   const menuToggle = document.getElementById('menu-toggle');
   const navDrawer = document.getElementById('nav-drawer');
@@ -283,13 +296,54 @@
         gsap.fromTo(
           links,
           { x: -20, opacity: 0, force3D: true },
-          { x: 0, opacity: 1, force3D: true, duration: 0.5, stagger: 0.05, delay: 0.1, ease: 'power3.out', overwrite: true }
+          { x: 0, opacity: 1, force3D: true, duration: 0.5, stagger: 0.05, delay: 0.1, ease: 'power3.out', overwrite: true, clearProps: 'opacity,transform' }
         );
       }
     });
   }
 
-  window.addEventListener('load', () => {
-    ScrollTrigger.refresh();
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = href === '#top' ? document.body : document.querySelector(href);
+    if (!target) return;
+
+    event.preventDefault();
+    if (navDrawer?.classList.contains('is-open')) {
+      navDrawer.classList.remove('is-open');
+      navDrawer.setAttribute('aria-hidden', 'true');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    if (lenis) {
+      lenis.start();
+      lenis.scrollTo(href === '#top' ? 0 : target, { offset: 0 });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
+
+  const syncScroll = () => {
+    ScrollTrigger.refresh();
+    lenis?.resize();
+  };
+
+  window.addEventListener('load', () => {
+    syncScroll();
+    if (window.location.hash) {
+      const hashTarget = document.querySelector(window.location.hash);
+      if (hashTarget) {
+        if (lenis) {
+          lenis.scrollTo(hashTarget, { immediate: true });
+        } else {
+          hashTarget.scrollIntoView({ block: 'start' });
+        }
+      }
+    }
+  });
+
+  document.fonts?.ready.then(syncScroll);
 })();

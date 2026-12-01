@@ -148,185 +148,7 @@
   });
 
   // =========================================================================
-  // 3. 5 Projects Archive & Case Study Modal (exact copy from Google Doc)
-  // =========================================================================
-  const PROJECTS = {
-    'bolshoe-ozero': {
-      title: 'Резиденция у Большого Озера',
-      categoryLabel: 'Виллы и дома',
-      image: 'assets/project-karelian.webp',
-      location: 'Россия, Ленинградская область, Большое озеро',
-      area: '1753 м²',
-      scope: 'эскизный проект, архитектурные решения, конструктивные решения',
-      concept: [
-        'Загородная резиденция спроектирована как современное родовое поместье, где комфортно соберутся все поколения семьи. Сложный рельеф участка с сильным уклоном превратился в главное достоинство проекта: архитектура здания позволила раскрыть панорамный вид на воду и живописный остров из окон всех ключевых комнат.',
-        'Композиционным ориентиром проекта стал окружающий пейзаж — панорама озера и острова.',
-        '---',
-        'Полная инженерная автономность гарантирует семье абсолютную независимость и безопасность. А благодаря заложенному в проект потенциалу для трансформации, планировка идеально подстроена под текущий образ жизни и легко адаптируется под будущие сценарии и расширение семьи.'
-      ]
-    },
-    'eco-hotel-karelia': {
-      title: 'Эко-отель 4 звезды в Карелии',
-      categoryLabel: 'Общественная функция',
-      image: 'assets/intro-house.webp',
-      location: 'Россия, Карелия',
-      area: null,
-      scope: 'эскизное проектирование, концепт',
-      concept: [
-        'Проект четырехзвездочного эко-отеля задуман как готовое и гибкое решение для создания современных курортов в самых живописных уголках планеты. В основе комплекса лежит детально проработанная модульная линейка гостевых домов разной площади, для которой заранее выполнены все необходимые проектные разделы, что гарантирует легкую адаптацию, быстрый монтаж и надежность в любых климатических условиях.',
-        '---',
-        'Для Карелии гостевые дома на сваях стали естественным продолжением скалистого рельефа Ладожских шхер. Масштабное панорамное остекление наполняет интерьеры естественным светом и буквально впускает хвойный лес внутрь комнат. Террасы и внутренние пространства полностью ориентированы на завораживающие пейзажи, а лаконичные фасады из фиброцемента, термодерева и темного металла подчеркивают бережную интеграцию современной архитектуры в дикую природу.'
-      ]
-    },
-    'iceberg-crimea': {
-      title: 'Дом-айсберг в Крыму',
-      categoryLabel: 'Виллы и дома',
-      image: 'assets/project-facade.webp',
-      location: 'Россия, Крым',
-      area: null,
-      scope: 'эскизный проект, рабочая документация',
-      concept: [
-        'Резиденция спроектирована как монументальный «дом-айсберг», эффектно контрастирующий с густым массивом темно-зеленого леса. Строгая геометрия здания идеально вписана в ровный рельеф участка с перспективой будущего рекреационного благоустройства.',
-        'Архитектура подчинена движению южного солнца: технический блок скрыт, а жилые зоны полностью раскрыты панорамным остеклением навстречу природе. Композиционным ядром стала гостиная с высотой потолков около пяти метров, к которой примыкают блок мастер-спален и СПА-комплекс.',
-        '---',
-        'Благодаря стеклянной стене-трансформеру пространство отдыха мгновенно объединяется с окружающим миром. Каждый квадратный метр функционален: транзитные холлы превращены в арт-пространства со световыми проемами, «прокалывающими» стены и впускающими лес внутрь дома. Лаконичный фасад из натурального камня раскрывается в сложной игре гладких, ребристых и «скалистых» фактур. В сочетании со скрытой архитектурной подсветкой это создает динамичный и неподвластный времени образ.'
-      ]
-    },
-    'nahimovskoe': {
-      title: 'Клубный поселок на озере Нахимовское',
-      categoryLabel: 'Виллы и дома',
-      image: 'assets/method-house.webp',
-      location: 'Россия, Ленинградская область, Карельский перешеек',
-      area: 'площадь квартала: 1.6 га, площадь 8 участков 13 500 м², площадь зданий 3300 м²',
-      scope: 'эскизный проект',
-      concept: [
-        'Закрытый клубный поселок на берегу озера Нахимовское представляет собой эксклюзивный инвестиционный продукт, гармонично вписанный в ландшафт хвойного леса. На обособленной территории площадью 1,63 га спроектирован камерный ансамбль из 8 приватных резиденций, объединенных строгим дизайн-кодом в стиле современного минимализма. Архитектурная концепция каскадом спускается к воде, открывая из панорамных окон прямой вид на водоем и природу Карельского перешейка.',
-        '---',
-        'Продуманный генплан сохраняет баланс между приватностью участков и общим благоустройством. Инфраструктура включает собственную береговую линию с пирсом для катеров и лодок. Лаконичные фасады из крупноформатного камня, натурального дерева и темного металла подчеркивают бескомпромиссный статус и безопасность загородной жизни.'
-      ]
-    },
-    'indonesia-resort': {
-      title: 'Курорт в Индонезии',
-      categoryLabel: 'Общественная функция',
-      image: 'assets/project-pool.webp',
-      location: 'Индонезия, остров Лабуан',
-      area: null,
-      scope: 'эскизный проект',
-      concept: [
-        'Масштабный курорт в Индонезии спроектирован как эффективный инвестиционный продукт, объединяющий отель и каскад приватных вилл. Продуманный генплан в Лабуане идеально использует сложный рельеф, утопающий в тропических джунглях. Каждая вилла интегрирована в склон и дополнена собственным инфинити-бассейном, панорамным остеклением и живой зеленой кровлей. Такое решение гарантирует абсолютную приватность и открывает завораживающие виды на экзотический ландшафт и вулкан.',
-        '---',
-        'Премиальная инфраструктура включает отельный блок, общественные бассейны и зоны отдыха. Архитектурная концепция выигрышно сочетает европейский минимализм и локальные традиции: монументальный бетон фасадов дополнен легкими бамбуковыми ширмами. Проект полностью готов к реализации и нацелен на круглогодичную высокорентабельную аренду.'
-      ]
-    }
-  };
-
-  // Smooth scroll from "Все проекты" button to archive
-  const openArchiveBtn = document.getElementById('open-archive-btn');
-  const archiveSection = document.getElementById('projects-archive');
-  openArchiveBtn?.addEventListener('click', () => {
-    archiveSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  // Archive category filtering
-  const filterButtons = document.querySelectorAll('.archive__filter');
-  const archiveCards = document.querySelectorAll('.archive-card');
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter || 'all';
-      filterButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      archiveCards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.classList.toggle('is-hidden', !match);
-      });
-    });
-  });
-
-  // Project Detail Modal
-  const projectModal = document.getElementById('project-modal');
-  const projectModalBody = document.getElementById('project-modal-body');
-  const projectModalCategory = document.getElementById('project-modal-category');
-  const closeProjectTriggers = document.querySelectorAll('[data-close-project]');
-
-  const openProjectModal = (projectId) => {
-    const project = PROJECTS[projectId];
-    if (!project || !projectModal || !projectModalBody) return;
-
-    if (projectModalCategory) projectModalCategory.textContent = project.categoryLabel;
-
-    const specs = [
-      { label: 'Локация', value: project.location },
-      ...(project.area ? [{ label: 'Площадь', value: project.area }] : []),
-      { label: 'Мы сделали', value: project.scope }
-    ];
-
-    const specsHtml = specs
-      .map(
-        (s) => `
-        <div class="project-modal__spec-row">
-          <span class="project-modal__spec-label">${s.label}</span>
-          <span>${s.value}</span>
-        </div>`
-      )
-      .join('');
-
-    const conceptHtml = project.concept
-      .map((item) => (item === '---' ? '<div class="project-modal__divider"></div>' : `<p>${item}</p>`))
-      .join('');
-
-    projectModalBody.innerHTML = `
-      <h2 class="project-modal__title" id="project-modal-title">${project.title}</h2>
-      <div class="project-modal__hero">
-        <img src="${project.image}" alt="${project.title}" />
-      </div>
-      <div class="project-modal__specs">${specsHtml}</div>
-      <div class="project-modal__concept">
-        <p class="section-eyebrow">Концепция</p>
-        ${conceptHtml}
-      </div>
-      <div>
-        <a href="#contact" class="action-link" data-close-project-link>
-          <span class="action-link__icon" aria-hidden="true">
-            <img src="assets/arrow-icon.svg" alt="" width="18" height="18" />
-          </span>
-          <span>Обсудить похожий проект</span>
-        </a>
-      </div>
-    `;
-
-    projectModalBody.querySelector('[data-close-project-link]')?.addEventListener('click', () => {
-      closeProjectModal();
-    });
-
-    projectModal.classList.add('is-open');
-    projectModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  };
-
-  const closeProjectModal = () => {
-    if (!projectModal) return;
-    projectModal.classList.remove('is-open');
-    projectModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  };
-
-  document.querySelectorAll('[data-project-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.projectId;
-      if (id) openProjectModal(id);
-    });
-  });
-
-  closeProjectTriggers.forEach((el) => {
-    el.addEventListener('click', closeProjectModal);
-  });
-
-  // =========================================================================
-  // 4. Lightbox with counter & "Отображать без затемнения" mode (712:190)
+  // 3. Lightbox with counter & "Без затемнения" mode
   // =========================================================================
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
@@ -358,6 +180,9 @@
     if (lightboxCounter) {
       lightboxCounter.textContent = `${formatNum(activeIndex + 1)} / ${formatNum(triggers.length)}`;
     }
+    const single = triggers.length <= 1;
+    if (lightboxPrev) lightboxPrev.hidden = single;
+    if (lightboxNext) lightboxNext.hidden = single;
     applyNoDimMode(item.dataset.lightboxNoDim === 'true');
   };
 
@@ -373,6 +198,7 @@
     if (!lightbox) return;
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImg?.removeAttribute('src');
     document.body.style.overflow = '';
   };
 
@@ -388,20 +214,29 @@
   lightboxPrev?.addEventListener('click', () => showLightboxImage(activeIndex - 1));
   lightboxNext?.addEventListener('click', () => showLightboxImage(activeIndex + 1));
 
+  lightbox?.addEventListener('click', (event) => {
+    if (
+      event.target === lightbox ||
+      event.target.classList.contains('lightbox__stage') ||
+      event.target.classList.contains('lightbox__figure')
+    ) {
+      closeLightbox();
+    }
+  });
+
   // Keyboard shortcuts
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       if (navDrawer?.classList.contains('is-open')) setDrawerOpen(false);
-      if (projectModal?.classList.contains('is-open')) closeProjectModal();
       if (lightbox?.classList.contains('is-open')) closeLightbox();
-    } else if (lightbox?.classList.contains('is-open')) {
+    } else if (lightbox?.classList.contains('is-open') && triggers.length > 1) {
       if (event.key === 'ArrowLeft') showLightboxImage(activeIndex - 1);
       if (event.key === 'ArrowRight') showLightboxImage(activeIndex + 1);
     }
   });
 
   // =========================================================================
-  // 5. Contact Form validation
+  // 4. Contact Form validation
   // =========================================================================
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
@@ -412,28 +247,52 @@
 
     const nameInput = contactForm.querySelector('input[name="name"]');
     const phoneInput = contactForm.querySelector('input[name="phone"]');
+    const emailInput = contactForm.querySelector('input[name="email"]');
     const consentInput = contactForm.querySelector('input[name="consent"]');
 
     contactForm.querySelectorAll('.contact-form__field').forEach((field) => {
       field.classList.remove('is-invalid');
     });
 
-    const missingName = !nameInput?.value.trim();
-    const missingPhone = !phoneInput?.value.trim();
+    const nameVal = nameInput?.value.trim() || '';
+    const phoneVal = phoneInput?.value.trim() || '';
+    const emailVal = emailInput?.value.trim() || '';
+    const phoneDigits = (phoneVal.match(/\d/g) || []).length;
+
+    const missingName = !nameVal;
+    const invalidPhone = !phoneVal || phoneDigits < 7;
+    const invalidEmail = Boolean(emailVal) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
     const missingConsent = !consentInput?.checked;
 
     if (missingName) nameInput?.closest('.contact-form__field')?.classList.add('is-invalid');
-    if (missingPhone) phoneInput?.closest('.contact-form__field')?.classList.add('is-invalid');
+    if (invalidPhone) phoneInput?.closest('.contact-form__field')?.classList.add('is-invalid');
+    if (invalidEmail) emailInput?.closest('.contact-form__field')?.classList.add('is-invalid');
 
-    if (missingName || missingPhone) {
-      formStatus.textContent = 'Пожалуйста, укажите имя и номер телефона.';
+    if (missingName) {
+      formStatus.textContent = 'Пожалуйста, укажите имя.';
       formStatus.classList.add('is-error');
+      nameInput?.focus();
+      return;
+    }
+
+    if (invalidPhone) {
+      formStatus.textContent = 'Пожалуйста, укажите корректный номер телефона.';
+      formStatus.classList.add('is-error');
+      phoneInput?.focus();
+      return;
+    }
+
+    if (invalidEmail) {
+      formStatus.textContent = 'Пожалуйста, проверьте адрес электронной почты.';
+      formStatus.classList.add('is-error');
+      emailInput?.focus();
       return;
     }
 
     if (missingConsent) {
       formStatus.textContent = 'Необходимо подтвердить согласие на обработку персональных данных.';
       formStatus.classList.add('is-error');
+      consentInput?.focus();
       return;
     }
 
