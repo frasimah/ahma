@@ -154,7 +154,6 @@
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxCounter = document.getElementById('lightbox-counter');
-  const lightboxNoDimToggle = document.getElementById('lightbox-no-dim-toggle');
   const lightboxClose = document.getElementById('lightbox-close');
   const lightboxPrev = document.getElementById('lightbox-prev');
   const lightboxNext = document.getElementById('lightbox-next');
@@ -167,7 +166,6 @@
   const applyNoDimMode = (enabled) => {
     if (!lightbox) return;
     lightbox.classList.toggle('is-no-dim', enabled);
-    if (lightboxNoDimToggle) lightboxNoDimToggle.checked = enabled;
   };
 
   const showLightboxImage = (index) => {
@@ -204,10 +202,6 @@
 
   triggers.forEach((trigger, index) => {
     trigger.addEventListener('click', () => openLightbox(index));
-  });
-
-  lightboxNoDimToggle?.addEventListener('change', (e) => {
-    applyNoDimMode(e.target.checked);
   });
 
   lightboxClose?.addEventListener('click', closeLightbox);
