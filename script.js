@@ -148,7 +148,7 @@
   });
 
   // =========================================================================
-  // 3. Lightbox with counter & "Без затемнения" mode
+  // 3. Lightbox with counter & automatic light mode on architectural plans
   // =========================================================================
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');

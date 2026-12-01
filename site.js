@@ -36,7 +36,7 @@
     }
   });
 
-  // 3. Lightbox (counter + "Без затемнения" mode per 712:190)
+  // 3. Lightbox (counter + automatic light mode on architectural plans)
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
@@ -429,7 +429,7 @@
     const drawLines = () => {
       if (!geoLinesSvg) return;
       geoLinesSvg.innerHTML = '';
-      if (!selectedCity || window.innerWidth <= 760) return;
+      if (!selectedCity || window.innerWidth <= 1100) return;
 
       const pin = geoMapArea.querySelector(`.bureau-geo__pin[data-city="${selectedCity}"] .bureau-geo__pin-dot`);
       const bubbles = geoBubblesWrap.querySelectorAll('.bureau-geo__bubble');

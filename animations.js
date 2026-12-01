@@ -320,7 +320,7 @@
 
     if (lenis) {
       lenis.start();
-      lenis.scrollTo(href === '#top' ? 0 : target, { offset: 0 });
+      lenis.scrollTo(href === '#top' ? 0 : target, { offset: href === '#top' ? 0 : -88 });
     } else {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -337,7 +337,7 @@
       const hashTarget = document.querySelector(window.location.hash);
       if (hashTarget) {
         if (lenis) {
-          lenis.scrollTo(hashTarget, { immediate: true });
+          lenis.scrollTo(hashTarget, { immediate: true, offset: -88 });
         } else {
           hashTarget.scrollIntoView({ block: 'start' });
         }
