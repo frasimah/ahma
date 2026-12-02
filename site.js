@@ -551,7 +551,7 @@
     banner.setAttribute('aria-label', 'Уведомление об использовании файлов cookie');
     banner.innerHTML = `
       <p class="cookie-banner__text">
-        Мы используем файлы cookie и Яндекс.Метрику, чтобы сайт работал стабильно и становился удобнее. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="privacy.html">Политикой обработки персональных данных</a>.
+        Мы используем файлы cookie, а также сервисы Яндекс.Метрика (ООО «ЯНДЕКС») и Google Analytics (Google LLC) для сбора маркетинговой статистики и стабильной работы сайта. Нажимая «Принять», вы соглашаетесь с <a href="privacy.html">Политикой обработки персональных данных</a>.
       </p>
       <div class="cookie-banner__actions">
         <button type="button" class="cookie-banner__accept" id="cookie-accept">Принять</button>
