@@ -536,4 +536,43 @@
   }
 
   bindLightboxTriggers();
+
+  // 7. Cookie Consent Banner
+  const initCookieBanner = () => {
+    try {
+      if (window.localStorage.getItem('ahma_cookie_consent') === 'accepted') return;
+    } catch (_) {}
+
+    const banner = document.createElement('aside');
+    banner.className = 'cookie-banner';
+    banner.id = 'cookie-banner';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-live', 'polite');
+    banner.setAttribute('aria-label', 'Уведомление об использовании файлов cookie');
+    banner.innerHTML = `
+      <p class="cookie-banner__text">
+        Мы используем файлы cookie и Яндекс.Метрику, чтобы сайт работал стабильно и становился удобнее. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="privacy.html">Политикой обработки персональных данных</a>.
+      </p>
+      <div class="cookie-banner__actions">
+        <button type="button" class="cookie-banner__accept" id="cookie-accept">Принять</button>
+        <a href="privacy.html" class="cookie-banner__more">Подробнее</a>
+      </div>
+    `;
+    document.body.appendChild(banner);
+
+    window.setTimeout(() => {
+      banner.classList.add('is-visible');
+    }, 450);
+
+    const acceptBtn = banner.querySelector('#cookie-accept');
+    acceptBtn?.addEventListener('click', () => {
+      try {
+        window.localStorage.setItem('ahma_cookie_consent', 'accepted');
+      } catch (_) {}
+      banner.classList.remove('is-visible');
+      window.setTimeout(() => banner.remove(), 350);
+    });
+  };
+
+  initCookieBanner();
 })();

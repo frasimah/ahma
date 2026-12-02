@@ -1037,6 +1037,57 @@
 }
 
 /* ==========================================================================
+   Page: Политика обработки персональных данных (privacy.html)
+   ========================================================================== */
+.legal-sections {
+  padding-bottom: clamp(56px, 6.25vw, 120px);
+}
+
+.legal-section {
+  border-top: 1px solid var(--border);
+  padding-block: clamp(28px, 2.5vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(180px, 405fr) minmax(0, 1335fr);
+  gap: clamp(16px, 3.125vw, 60px);
+  align-items: start;
+}
+
+.legal-section__heading {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.legal-section__body {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: rgba(53, 49, 49, 0.86);
+}
+
+.legal-section__body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal-section__body a:hover {
+  opacity: 0.65;
+}
+
+.legal-list {
+  list-style: disc;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==========================================================================
    Inner Pages Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1100px) {
@@ -1116,7 +1167,8 @@
     grid-template-columns: 1fr;
   }
 
-  .method-principle {
+  .method-principle,
+  .legal-section {
     grid-template-columns: 1fr;
     gap: 16px;
     min-height: 0;
