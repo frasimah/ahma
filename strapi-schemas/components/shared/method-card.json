@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_shared_method_cards",
+  "info": { "displayName": "Method Card" },
+  "attributes": {
+    "num": { "type": "string", "required": true },
+    "text": { "type": "string", "required": true }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_shared_lined_items",
+  "info": { "displayName": "Lined Item" },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "meta": { "type": "string", "required": true }
+  }
+}

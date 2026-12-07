@@ -1,0 +1,21 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site Settings"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "brandName": { "type": "string", "default": "АХМА" },
+    "email": { "type": "email", "default": "ahma@bureau.ru" },
+    "phone": { "type": "string", "default": "+7 938 122 11 38" },
+    "phoneHref": { "type": "string", "default": "tel:+79381221138" },
+    "whatsappUrl": { "type": "string" },
+    "pinterestUrl": { "type": "string" },
+    "copyright": { "type": "string", "default": "© АХМА, 2026" },
+    "yandexMetrikaId": { "type": "integer", "default": 114825440 },
+    "yandexVerification": { "type": "string", "default": "fd726ac9b858e4c4" }
+  }
+}

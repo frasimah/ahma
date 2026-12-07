@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_shared_spec_rows",
+  "info": { "displayName": "Spec Row" },
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "value": { "type": "string", "required": true }
+  }
+}

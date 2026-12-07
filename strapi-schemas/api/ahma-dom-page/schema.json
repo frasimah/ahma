@@ -1,0 +1,16 @@
+{
+  "kind": "singleType",
+  "collectionName": "ahma_dom_pages",
+  "info": {
+    "singularName": "ahma-dom-page",
+    "pluralName": "ahma-dom-pages",
+    "displayName": "AHMA DOM Page"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "seoTitle": { "type": "string" },
+    "seoDescription": { "type": "text" },
+    "ctaLabel": { "type": "string" },
+    "ctaNote": { "type": "text" }
+  }
+}

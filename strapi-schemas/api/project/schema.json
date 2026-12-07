@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "projects",
+  "info": {
+    "singularName": "project",
+    "pluralName": "projects",
+    "displayName": "Project",
+    "description": "Архитектурные проекты бюро АХМА"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "title": { "type": "string", "required": true },
+    "category": { "type": "enumeration", "enum": ["villas", "public"], "default": "villas", "required": true },
+    "categoryLabel": { "type": "string", "required": true },
+    "order": { "type": "integer", "default": 0 },
+    "cover": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "hero": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "specs": { "type": "component", "repeatable": true, "component": "shared.spec-row" },
+    "concept": { "type": "text", "required": true },
+    "gallery": { "type": "component", "repeatable": true, "component": "shared.gallery-row" },
+    "video": { "type": "media", "multiple": false, "allowedTypes": ["videos"] }
+  }
+}

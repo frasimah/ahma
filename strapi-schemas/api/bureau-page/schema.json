@@ -1,0 +1,24 @@
+{
+  "kind": "singleType",
+  "collectionName": "bureau_pages",
+  "info": {
+    "singularName": "bureau-page",
+    "pluralName": "bureau-pages",
+    "displayName": "Bureau Page"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "seoTitle": { "type": "string" },
+    "seoDescription": { "type": "text" },
+    "heroTitle": { "type": "string" },
+    "heroIntro": { "type": "text" },
+    "quoteText": { "type": "text" },
+    "quoteAuthorName": { "type": "string" },
+    "quoteAuthorRole": { "type": "string" },
+    "geoEyebrow": { "type": "string" },
+    "geoTitle": { "type": "string" },
+    "geoSubtitle": { "type": "string" },
+    "globeImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "geoCities": { "type": "component", "repeatable": true, "component": "shared.geo-city" }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "Article",
+    "description": "Статьи и новости бюро АХМА"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "tag": { "type": "string", "default": "Статья", "required": true },
+    "date": { "type": "string", "default": "2026", "required": true },
+    "order": { "type": "integer", "default": 0 },
+    "title": { "type": "string", "required": true },
+    "lead": { "type": "text", "required": true },
+    "cover": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "coverCaption": { "type": "string" },
+    "coverNoDim": { "type": "boolean", "default": false },
+    "sections": { "type": "component", "repeatable": true, "component": "shared.article-section" },
+    "extraImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "extraCaption": { "type": "string" }
+  }
+}

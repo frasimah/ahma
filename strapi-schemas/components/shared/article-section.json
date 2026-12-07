@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_shared_article_sections",
+  "info": { "displayName": "Article Section" },
+  "attributes": {
+    "heading": { "type": "string", "required": true },
+    "body": { "type": "text", "required": true }
+  }
+}

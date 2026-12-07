@@ -1,0 +1,31 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home Page"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "seoTitle": { "type": "string" },
+    "seoDescription": { "type": "text" },
+    "heroHeadlineLead": { "type": "string" },
+    "heroHeadlineBody": { "type": "text" },
+    "heroVideo": { "type": "media", "multiple": false, "allowedTypes": ["videos"] },
+    "heroPoster": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "introHouseImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "foundersQuote": { "type": "text" },
+    "foundersAuthor": { "type": "text" },
+    "foundersPortrait": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "recognitionItems": { "type": "component", "repeatable": true, "component": "shared.lined-item" },
+    "geographyItems": { "type": "component", "repeatable": true, "component": "shared.lined-item" },
+    "methodEyebrow": { "type": "string" },
+    "methodTitle": { "type": "string" },
+    "methodDescription": { "type": "text" },
+    "methodCards": { "type": "component", "repeatable": true, "component": "shared.method-card" },
+    "methodVisualImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "contactEyebrow": { "type": "string" },
+    "contactTitle": { "type": "string" }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contact_requests",
+  "info": {
+    "singularName": "contact-request",
+    "pluralName": "contact-requests",
+    "displayName": "Contact Request",
+    "description": "Заявки с формы обратной связи"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "phone": { "type": "string", "required": true },
+    "email": { "type": "email" },
+    "comment": { "type": "text" },
+    "consent": { "type": "boolean", "default": false, "required": true },
+    "sourcePage": { "type": "string", "default": "/" }
+  }
+}

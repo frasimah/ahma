@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_shared_geo_bubbles",
+  "info": { "displayName": "Geo Bubble" },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "meta": { "type": "string", "required": true },
+    "thumb": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "slug": { "type": "string", "required": true },
+    "x": { "type": "decimal", "required": true },
+    "y": { "type": "decimal", "required": true }
+  }
+}

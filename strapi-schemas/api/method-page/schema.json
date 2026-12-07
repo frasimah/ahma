@@ -1,0 +1,17 @@
+{
+  "kind": "singleType",
+  "collectionName": "method_pages",
+  "info": {
+    "singularName": "method-page",
+    "pluralName": "method-pages",
+    "displayName": "Method Page"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "seoTitle": { "type": "string" },
+    "seoDescription": { "type": "text" },
+    "eyebrow": { "type": "string" },
+    "heroIntro": { "type": "text" },
+    "principles": { "type": "component", "repeatable": true, "component": "shared.lined-item" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_shared_geo_cities",
+  "info": { "displayName": "Geo City" },
+  "attributes": {
+    "key": { "type": "enumeration", "enum": ["spb", "msk", "rnd", "bali"], "required": true },
+    "city": { "type": "string", "required": true },
+    "country": { "type": "string", "required": true },
+    "pinLeft": { "type": "decimal", "required": true },
+    "pinTop": { "type": "decimal", "required": true },
+    "projects": { "type": "component", "repeatable": true, "component": "shared.geo-bubble" }
+  }
+}

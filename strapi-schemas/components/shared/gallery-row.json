@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_shared_gallery_rows",
+  "info": { "displayName": "Gallery Row" },
+  "attributes": {
+    "type": { "type": "enumeration", "enum": ["wide", "pair"], "default": "wide", "required": true },
+    "items": { "type": "component", "repeatable": true, "component": "shared.gallery-image" }
+  }
+}

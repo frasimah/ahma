@@ -1,0 +1,1249 @@
+/* ==========================================================================
+   АХМА — Inner Pages Styles (Бюро, Метод, Медиа, Проекты, Проект, АХМА ДОМ)
+   Extends styles.css design system tokens
+   ========================================================================== */
+
+/* Light-background inner page header */
+.site-header--solid {
+  position: sticky;
+  top: 0;
+  background-color: rgba(247, 242, 238, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  pointer-events: auto;
+}
+
+.site-header--solid.is-scrolled {
+  border-bottom-color: var(--border);
+}
+
+.site-header--solid .site-header__logo img,
+.site-header--solid .site-header__menu-btn img {
+  filter: brightness(0) saturate(100%) invert(16%) sepia(6%) saturate(464%) hue-rotate(314deg) brightness(95%) contrast(88%);
+}
+
+/* Large editorial display (88px on 1920px) */
+.display-xl {
+  font-size: clamp(32px, 4.583vw, 88px);
+  line-height: 1.068;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.display-md {
+  font-size: clamp(24px, 2.5vw, 48px);
+  line-height: 1.125;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.display-sm {
+  font-size: clamp(22px, 1.875vw, 36px);
+  line-height: 1.1667;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.lead-copy {
+  font-size: clamp(18px, 1.25vw, 24px);
+  line-height: 1.3333;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Page Hero (Бюро / Метод)
+   ========================================================================== */
+.editorial-hero {
+  padding-top: clamp(44px, 4.167vw, 80px);
+  padding-bottom: clamp(56px, 6.25vw, 120px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 4.375vw, 84px);
+}
+
+.editorial-hero__row {
+  display: grid;
+  grid-template-columns: minmax(140px, 405fr) minmax(0, 1335fr);
+  gap: clamp(20px, 3.125vw, 60px);
+  align-items: start;
+}
+
+.editorial-hero__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 930fr) minmax(0, 870fr);
+}
+
+.editorial-hero__intro-body {
+  grid-column: 2;
+  max-width: 780px;
+}
+
+/* ==========================================================================
+   Page: Бюро (589:247)
+   ========================================================================== */
+.bureau-quote {
+  padding-bottom: clamp(56px, 6.25vw, 120px);
+}
+
+.bureau-quote__box {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-block: clamp(36px, 3.33vw, 64px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 3.125vw, 60px);
+}
+
+.bureau-quote__row {
+  display: grid;
+  grid-template-columns: minmax(60px, 405fr) minmax(0, 1335fr);
+  gap: clamp(16px, 3.125vw, 60px);
+  align-items: start;
+}
+
+.bureau-quote__mark {
+  font-size: clamp(56px, 6.25vw, 120px);
+  line-height: 0.85;
+  color: var(--ink);
+}
+
+.bureau-quote__author-row {
+  display: grid;
+  grid-template-columns: minmax(0, 930fr) minmax(0, 870fr);
+}
+
+.bureau-quote__author {
+  grid-column: 2;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.bureau-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 5.2vw, 100px);
+}
+
+.bureau-gallery__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1180fr) minmax(0, 215fr) minmax(0, 405fr);
+  align-items: center;
+}
+
+.bureau-gallery__split--reverse {
+  grid-template-columns: minmax(0, 405fr) minmax(0, 215fr) minmax(0, 1180fr);
+}
+
+.bureau-gallery__large {
+  aspect-ratio: 1180 / 760;
+  overflow: hidden;
+}
+
+.bureau-gallery__detail {
+  aspect-ratio: 405 / 570;
+  overflow: hidden;
+  position: relative;
+}
+
+.bureau-gallery__split .bureau-gallery__large { grid-column: 1; }
+.bureau-gallery__split .bureau-gallery__detail { grid-column: 3; }
+
+.bureau-gallery__split--reverse .bureau-gallery__detail { grid-column: 1; }
+.bureau-gallery__split--reverse .bureau-gallery__large { grid-column: 3; }
+
+.bureau-gallery__wide {
+  width: 100%;
+  aspect-ratio: 1800 / 1020;
+  overflow: hidden;
+}
+
+.bureau-gallery__large img,
+.bureau-gallery__detail img,
+.bureau-gallery__wide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bureau-gallery__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: clamp(40px, 4.167vw, 80px);
+  padding-bottom: clamp(56px, 6.25vw, 120px);
+  padding-left: clamp(0px, 24.2vw, 465px);
+}
+
+.bureau-gallery__text-link {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--ink);
+  transition: opacity 0.25s var(--ease);
+}
+
+.bureau-gallery__text-link:hover {
+  opacity: 0.6;
+}
+
+.bureau-geo {
+  padding-top: clamp(40px, 4.167vw, 80px);
+  padding-bottom: clamp(56px, 6.25vw, 120px);
+  display: grid;
+  grid-template-columns: minmax(0, 570px) minmax(0, 760px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 48px;
+}
+
+.bureau-geo__info {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 2.5vw, 48px);
+}
+
+.bureau-geo__head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bureau-geo__sub {
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: rgba(53, 49, 49, 0.6);
+}
+
+.bureau-geo__list {
+  border-top: 1px solid rgba(53, 49, 49, 0.14);
+}
+
+.bureau-geo__item {
+  border-bottom: 1px solid rgba(53, 49, 49, 0.14);
+  padding-block: clamp(14px, 1.04vw, 20px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bureau-geo__city {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: clamp(22px, 1.667vw, 32px);
+  line-height: 1.1875;
+  letter-spacing: -0.01em;
+}
+
+.bureau-geo__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ink);
+  flex-shrink: 0;
+}
+
+.bureau-geo__country {
+  font-size: 16px;
+  color: rgba(53, 49, 49, 0.4);
+}
+
+.bureau-geo__globe {
+  position: relative;
+  width: min(760px, 100%);
+  aspect-ratio: 1;
+  justify-self: end;
+  overflow: visible;
+}
+
+.bureau-geo__map-area {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.bureau-geo__sphere {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #e8e4df 70%, #c8c2bb 100%);
+}
+
+.bureau-geo__sphere img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bureau-geo__sphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.18) 100%);
+  pointer-events: none;
+}
+
+.bureau-geo__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.bureau-geo__lines line {
+  stroke: rgba(53, 49, 49, 0.34);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.bureau-geo__bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.bureau-geo__bubble {
+  position: absolute;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 7px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(53, 49, 49, 0.14);
+  box-shadow: 0 8px 24px rgba(53, 49, 49, 0.14);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%) translateY(6px) scale(0.94);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.bureau-geo__bubble.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateY(0) scale(1);
+}
+
+.bureau-geo__bubble:hover {
+  transform: translate(-50%, -50%) translateY(-2px) scale(1.015);
+  box-shadow: 0 12px 28px rgba(53, 49, 49, 0.2);
+  border-color: rgba(53, 49, 49, 0.32);
+}
+
+.bureau-geo__bubble-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--bg);
+}
+
+.bureau-geo__bubble-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bureau-geo__bubble-title {
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.bureau-geo__bubble-meta {
+  font-size: 10px;
+  line-height: 1.25;
+  color: rgba(53, 49, 49, 0.58);
+}
+
+.bureau-geo__bubble-arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bg);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
+}
+
+.bureau-geo__bubble:hover .bureau-geo__bubble-arrow {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.bureau-geo__item {
+  cursor: pointer;
+}
+
+.bureau-geo__item.is-active .bureau-geo__dot {
+  transform: scale(1.45);
+}
+
+.bureau-geo__dot {
+  transition: transform 0.25s var(--ease);
+}
+
+.bureau-geo__pin {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.bureau-geo__pin-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--ink);
+  box-shadow: 0 0 0 2.5px rgba(53, 49, 49, 0.14);
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.bureau-geo__pin-label {
+  font-size: 10px;
+  line-height: 1.15;
+  color: var(--ink);
+  background-color: rgba(247, 242, 238, 0.88);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(53, 49, 49, 0.12);
+  white-space: nowrap;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.bureau-geo__pin:hover .bureau-geo__pin-dot,
+.bureau-geo__pin.is-active .bureau-geo__pin-dot {
+  transform: scale(1.4);
+  box-shadow: 0 0 0 5px rgba(53, 49, 49, 0.2);
+}
+
+.bureau-geo__pin:hover .bureau-geo__pin-label,
+.bureau-geo__pin.is-active .bureau-geo__pin-label {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+/* ==========================================================================
+   Page: Метод (586:514)
+   ========================================================================== */
+.method-principles {
+  padding-bottom: clamp(40px, 3.125vw, 60px);
+}
+
+.method-principle {
+  border-top: 1px solid var(--border);
+  padding-top: clamp(32px, 2.5vw, 48px);
+  padding-bottom: clamp(44px, 4.167vw, 80px);
+  min-height: clamp(180px, 16vw, 310px);
+  display: grid;
+  grid-template-columns: minmax(160px, 405fr) minmax(0, 715fr) minmax(0, 560fr);
+  gap: clamp(20px, 3.125vw, 60px);
+  align-items: start;
+}
+
+.method-principle__num {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.method-principle__desc {
+  padding-top: 6px;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: #4a4a4a;
+}
+
+/* ==========================================================================
+   Page: Медиа — объединённый архив (665:107 + handoff spec 712:190)
+   ========================================================================== */
+.page-title-block {
+  padding-top: clamp(32px, 3.125vw, 60px);
+  padding-bottom: clamp(32px, 3.125vw, 60px);
+}
+
+.page-title-block h1 {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.media-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: start;
+  padding-bottom: clamp(56px, 6.25vw, 120px);
+}
+
+.media-news-list {
+  border-top: 1px solid var(--border);
+  max-width: 640px;
+}
+
+.media-news-item {
+  border-bottom: 1px solid var(--border);
+  padding-block: clamp(28px, 2.6vw, 50px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  cursor: pointer;
+  transition: opacity 0.25s var(--ease);
+}
+
+.media-news-item:not(.is-active) {
+  opacity: 0.62;
+}
+
+@media (hover: none), (max-width: 1100px) {
+  .media-news-item:not(.is-active) {
+    opacity: 0.78;
+  }
+}
+
+.media-news-item:hover {
+  opacity: 1;
+}
+
+.media-news-item__title {
+  font-size: clamp(18px, 1.145vw, 22px);
+  line-height: 1.2727;
+  color: var(--ink);
+}
+
+.media-news-preview {
+  width: 100%;
+  aspect-ratio: 560 / 732;
+  overflow: hidden;
+  background-color: #e6dfd9;
+  position: sticky;
+  top: 100px;
+}
+
+.media-news-preview a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.media-news-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s var(--ease), transform 0.55s var(--ease);
+}
+
+.media-news-preview a:hover img {
+  transform: scale(1.03);
+}
+
+/* Lower Media Grid (asymmetric 2-col: 890x620 + 2x 435x300, blur on hover per 712:190) */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-bottom: clamp(64px, 6.25vw, 120px);
+}
+
+.media-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.media-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.media-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #e6dfd9;
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Page: Запись / Новость (article.html)
+   ========================================================================== */
+.article-hero {
+  padding-top: clamp(36px, 3.5vw, 64px);
+  padding-bottom: clamp(32px, 3.125vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 1.8vw, 32px);
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(53, 49, 49, 0.56);
+}
+
+.article-back {
+  color: var(--ink);
+  text-decoration: none;
+  transition: opacity 0.2s var(--ease);
+}
+
+.article-back:hover {
+  opacity: 0.6;
+}
+
+.article-title {
+  max-width: 1120px;
+}
+
+.article-lead {
+  max-width: 780px;
+}
+
+.article-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #e6dfd9;
+  margin-bottom: clamp(40px, 4.167vw, 72px);
+}
+
+.article-cover .project-trigger {
+  width: 100%;
+  height: 100%;
+}
+
+.article-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-body {
+  max-width: 780px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 2.5vw, 44px);
+  padding-bottom: clamp(48px, 4.5vw, 84px);
+}
+
+.article-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.article-section h2 {
+  font-size: clamp(22px, 1.667vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.article-section p {
+  font-size: clamp(16px, 1.05vw, 19px);
+  line-height: 1.65;
+  color: rgba(53, 49, 49, 0.84);
+}
+
+.article-figure {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.article-figure__frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #e6dfd9;
+}
+
+.article-figure__frame .project-trigger {
+  width: 100%;
+  height: 100%;
+}
+
+.article-figure__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-figure figcaption {
+  font-size: 13px;
+  color: rgba(53, 49, 49, 0.55);
+}
+
+.media-card--large {
+  aspect-ratio: 890 / 620;
+}
+
+.media-card--small {
+  aspect-ratio: 435 / 300;
+}
+
+.media-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.45s var(--ease), transform 0.6s var(--ease);
+}
+
+.media-card__overlay {
+  position: absolute;
+  inset: 0;
+  padding: clamp(16px, 1.8vw, 32px);
+  background: rgba(53, 49, 49, 0.38);
+  color: #f7f2ee;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+.media-card:hover .media-card__img,
+.media-card:focus-visible .media-card__img {
+  filter: blur(8px);
+  transform: scale(1.05);
+}
+
+.media-card:hover .media-card__overlay,
+.media-card:focus-visible .media-card__overlay {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .media-card__overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(53, 49, 49, 0.15) 0%, rgba(53, 49, 49, 0.68) 100%);
+  }
+}
+
+.media-card__title {
+  font-size: clamp(16px, 1.145vw, 22px);
+  line-height: 1.25;
+}
+
+.media-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   Page: Проекты · Все (683:450)
+   ========================================================================== */
+.projects-page__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  padding-bottom: clamp(32px, 3.125vw, 60px);
+}
+
+.projects-page__filter {
+  background: none;
+  border: none;
+  padding: 0 0 4px;
+  cursor: pointer;
+  font-size: clamp(17px, 1.145vw, 22px);
+  line-height: 1.2;
+  color: var(--ink);
+  opacity: 0.55;
+  text-decoration: none;
+  transition: opacity 0.25s var(--ease);
+}
+
+.projects-page__filter:hover,
+.projects-page__filter.is-active {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.projects-feed {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 2.8vw, 48px);
+  padding-bottom: clamp(64px, 6.25vw, 120px);
+}
+
+.projects-feed__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.projects-feed__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background-color: #e6dfd9;
+}
+
+.projects-feed__card--wide {
+  height: min(calc(100svh - 190px), 48vw);
+  min-height: 340px;
+  max-height: 780px;
+}
+
+.projects-feed__card--half {
+  height: min(calc(100svh - 230px), 34vw);
+  min-height: 280px;
+  max-height: 520px;
+}
+
+.projects-feed__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.projects-feed__card:hover img,
+.projects-feed__card:focus-visible img {
+  transform: scale(1.025);
+}
+
+.projects-feed__card:hover .project-plate,
+.projects-feed__card:focus-visible .project-plate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.projects-feed__card.is-hidden,
+.projects-feed__pair.is-hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   Page: Детальная страница проекта (683:453–683:458) & АХМА ДОМ (262:263)
+   ========================================================================== */
+.case-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 53.125vw, 1020px);
+  overflow: hidden;
+  background-color: #2b2725;
+}
+
+.case-hero__btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.case-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-hero__vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 50%);
+  pointer-events: none;
+}
+
+.case-overview {
+  width: min(870px, 100%);
+  margin-inline: auto;
+  padding-top: clamp(48px, 6.25vw, 120px);
+  padding-bottom: clamp(48px, 5.2vw, 100px);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.case-specs {
+  width: 100%;
+}
+
+.case-specs__row {
+  border-top: 1px solid rgba(53, 49, 49, 0.15);
+  padding-block: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.case-concept {
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.case-concept p {
+  font-size: var(--text-body);
+  line-height: 1.444;
+}
+
+.case-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4.167vw, 80px);
+  padding-bottom: clamp(56px, 6.25vw, 120px);
+}
+
+.case-gallery__wide {
+  width: 100%;
+  aspect-ratio: 1800 / 1004;
+  overflow: hidden;
+}
+
+.case-gallery__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.case-gallery__pair-item {
+  width: 100%;
+  aspect-ratio: 890 / 580;
+  overflow: hidden;
+}
+
+.case-gallery__plan-item img {
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 16px;
+}
+
+.case-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #1c1a19;
+}
+
+.case-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.case-nav {
+  border-top: 1px solid var(--border);
+  padding-block: clamp(32px, 3.125vw, 60px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: clamp(18px, 1.145vw, 22px);
+}
+
+.case-nav a {
+  transition: opacity 0.25s var(--ease);
+}
+
+.case-nav a:hover {
+  opacity: 0.6;
+}
+
+/* АХМА ДОМ editorial sections */
+.ahmadom-section {
+  width: min(870px, 100%);
+  margin-inline: auto;
+  padding-block: clamp(40px, 4.5vw, 84px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 3.125vw, 60px);
+}
+
+.ahmadom-gallery {
+  padding-bottom: 0;
+}
+
+.ahmadom-section--tight-top {
+  padding-top: clamp(24px, 2.4vw, 44px);
+}
+
+.ahmadom-block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ahmadom-list {
+  list-style: disc;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ahmadom-title {
+  text-transform: uppercase;
+}
+
+.ahmadom-note {
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Page: Политика обработки персональных данных (privacy.html)
+   ========================================================================== */
+.legal-sections {
+  padding-bottom: clamp(56px, 6.25vw, 120px);
+}
+
+.legal-section {
+  border-top: 1px solid var(--border);
+  padding-block: clamp(28px, 2.5vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(180px, 405fr) minmax(0, 1335fr);
+  gap: clamp(16px, 3.125vw, 60px);
+  align-items: start;
+}
+
+.legal-section__heading {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.legal-section__body {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: rgba(53, 49, 49, 0.86);
+}
+
+.legal-section__body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal-section__body a:hover {
+  opacity: 0.65;
+}
+
+.legal-list {
+  list-style: disc;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Inner Pages Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .bureau-geo {
+    grid-template-columns: 1fr;
+  }
+
+  .bureau-geo__globe {
+    justify-self: start;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: auto;
+  }
+
+  .bureau-geo__map-area {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .bureau-geo__sphere {
+    position: absolute;
+    inset: 0;
+  }
+
+  .bureau-geo__lines {
+    display: none;
+  }
+
+  .bureau-geo__bubbles {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .bureau-geo__bubbles:empty {
+    margin-top: 0;
+  }
+
+  .bureau-geo__bubble {
+    position: static;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+    justify-content: flex-start;
+    white-space: normal;
+    transform: translateY(6px) scale(0.98);
+  }
+
+  .bureau-geo__bubble.is-visible,
+  .bureau-geo__bubble:hover {
+    transform: translateY(0) scale(1);
+  }
+
+  .bureau-geo__bubble-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .media-top {
+    grid-template-columns: 1fr;
+  }
+
+  .media-news-list {
+    max-width: none;
+  }
+
+  .media-news-preview {
+    position: relative;
+    top: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .method-principle,
+  .legal-section {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .editorial-hero__row,
+  .editorial-hero__intro,
+  .bureau-quote__row,
+  .bureau-quote__author-row {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-hero__intro-body,
+  .bureau-quote__author {
+    grid-column: 1;
+  }
+
+  .bureau-gallery__split,
+  .bureau-gallery__split--reverse {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .bureau-gallery__split .bureau-gallery__large,
+  .bureau-gallery__split .bureau-gallery__detail,
+  .bureau-gallery__split--reverse .bureau-gallery__detail,
+  .bureau-gallery__split--reverse .bureau-gallery__large {
+    grid-column: 1;
+  }
+
+  .bureau-gallery__links {
+    padding-left: 0;
+  }
+
+  .projects-feed__pair,
+  .case-gallery__pair,
+  .media-pair,
+  .case-specs__row {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-feed__card--wide,
+  .projects-feed__card--half {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .case-gallery__wide {
+    aspect-ratio: 4 / 3;
+  }
+
+  .bureau-geo__globe {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 560px) {
+  .bureau-geo__pin {
+    padding: 10px;
+  }
+
+  .bureau-geo__pin-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .bureau-geo__pin-label {
+    display: none;
+  }
+
+  .bureau-geo__pin.is-active .bureau-geo__pin-label {
+    display: inline-block;
+  }
+}

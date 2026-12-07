@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_shared_gallery_images",
+  "info": { "displayName": "Gallery Image" },
+  "attributes": {
+    "image": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] },
+    "caption": { "type": "string", "required": true },
+    "noDim": { "type": "boolean", "default": false }
+  }
+}
