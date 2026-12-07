@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState, type FormEvent } from 'react';
+import { useCallback, useRef, useState, type FormEvent } from 'react';
+import { AltchaWidget } from '@/components/AltchaWidget';
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -11,10 +12,26 @@ export function ContactForm() {
   const commentRef = useRef<HTMLInputElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
 
-  const [invalidField, setInvalidField] = useState<'name' | 'phone' | 'email' | null>(null);
+  const [invalidField, setInvalidField] = useState<'name' | 'phone' | 'email' | 'altcha' | null>(
+    null,
+  );
+  const [altchaPayload, setAltchaPayload] = useState<string | null>(null);
+  const [captchaKey, setCaptchaKey] = useState(0);
   const [statusMessage, setStatusMessage] = useState('');
   const [isError, setIsError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  const handleCaptchaState = useCallback((payload: string | null, state: string) => {
+    setAltchaPayload(payload);
+    if (state === 'verified') {
+      setInvalidField((prev) => (prev === 'altcha' ? null : prev));
+    }
+  }, []);
+
+  const resetCaptcha = () => {
+    setAltchaPayload(null);
+    setCaptchaKey((prev) => prev + 1);
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -62,6 +79,13 @@ export function ContactForm() {
       return;
     }
 
+    if (!altchaPayload) {
+      setInvalidField('altcha');
+      setIsError(true);
+      setStatusMessage('Пожалуйста, подтвердите, что вы не робот.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       const response = await fetch('/api/contact', {
@@ -73,12 +97,21 @@ export function ContactForm() {
           email: emailVal,
           comment: commentVal,
           consent: consentChecked,
+          altcha: altchaPayload,
           sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
         }),
       });
-      const result = (await response.json()) as { ok?: boolean; error?: string };
+      const result = (await response.json()) as {
+        ok?: boolean;
+        field?: string;
+        error?: string;
+      };
       if (!response.ok || !result.ok) {
         setIsError(true);
+        if (result.field === 'altcha') {
+          setInvalidField('altcha');
+          resetCaptcha();
+        }
         setStatusMessage(result.error || 'Не удалось отправить заявку. Попробуйте позже.');
         return;
       }
@@ -86,6 +119,7 @@ export function ContactForm() {
       setIsError(false);
       setStatusMessage('Спасибо! Заявка отправлена — мы свяжемся с вами в ближайшее время.');
       formRef.current?.reset();
+      resetCaptcha();
     } catch {
       setIsError(true);
       setStatusMessage('Не удалось отправить заявку. Проверьте подключение к сети.');
@@ -95,7 +129,13 @@ export function ContactForm() {
   };
 
   return (
-    <form ref={formRef} className="contact-form" id="contact-form" noValidate onSubmit={handleSubmit}>
+    <form
+      ref={formRef}
+      className="contact-form"
+      id="contact-form"
+      noValidate
+      onSubmit={handleSubmit}
+    >
       <div className="contact-form__fields">
         <label
           className={
@@ -168,6 +208,12 @@ export function ContactForm() {
           .
         </span>
       </label>
+
+      <AltchaWidget
+        key={captchaKey}
+        onVerify={handleCaptchaState}
+        hasError={invalidField === 'altcha'}
+      />
 
       <div className="contact-form__actions">
         <button type="submit" className="action-link contact-form__submit" disabled={submitting}>

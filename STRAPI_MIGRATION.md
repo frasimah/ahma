@@ -11,10 +11,11 @@ STRAPI_URL=https://cms.ahma.example.com
 STRAPI_API_TOKEN=ваш_readonly_или_full_api_token
 STRAPI_REVALIDATE_SECONDS=60
 REVALIDATE_SECRET=придуманный_секрет_для_webhook
+ALTCHA_HMAC_KEY=секрет_для_подписи_капчи_openssl_rand_hex_32
 NEXT_PUBLIC_SITE_URL=https://ahma.example.com
 ```
 
-- `STRAPI_URL` и `STRAPI_API_TOKEN` используются только на сервере (Server Components и `/api/contact`).
+- `STRAPI_URL`, `STRAPI_API_TOKEN` и `ALTCHA_HMAC_KEY` используются только на сервере (Server Components и API routes `/api/contact`, `/api/altcha/challenge`).
 - Если `STRAPI_URL` пуст — `strapiFetch()` мгновенно возвращает `null` без сетевых запросов и задержек.
 
 ## 2. Content Types в Strapi

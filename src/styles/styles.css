@@ -1033,6 +1033,45 @@ section[id] {
   opacity: 0.65;
 }
 
+.contact-form__captcha {
+  margin-top: 22px;
+  width: 100%;
+  min-height: 68px;
+}
+
+.contact-form__captcha altcha-widget {
+  display: block;
+  width: 100%;
+  font-family: var(--font-main);
+  font-size: var(--text-small);
+  --altcha-max-width: 100%;
+  --altcha-border-color: var(--border);
+  --altcha-border-width: 1px;
+  --altcha-border-radius: 0px;
+  --altcha-color-base: var(--bg);
+  --altcha-color-base-content: var(--ink);
+  --altcha-color-neutral: var(--border);
+  --altcha-color-neutral-content: var(--muted);
+  --altcha-color-primary: var(--ink);
+  --altcha-color-primary-content: var(--bg);
+  --altcha-color-success: var(--ink);
+  --altcha-color-success-content: var(--bg);
+  --altcha-color-error: #b4433a;
+  --altcha-color-error-content: var(--bg);
+  --altcha-checkbox-border-color: var(--ink);
+  --altcha-checkbox-border-radius: 2px;
+  --altcha-checkbox-border-width: 1px;
+  --altcha-checkbox-size: 16px;
+  --altcha-checkbox-outline-color: var(--ink);
+  --altcha-padding: 14px 16px;
+  --altcha-shadow: none;
+  --altcha-spinner-color: var(--ink);
+}
+
+.contact-form__captcha.is-invalid altcha-widget {
+  --altcha-border-color: #b4433a;
+}
+
 .contact-form__actions {
   margin-top: clamp(28px, 2.08vw, 40px);
   display: flex;

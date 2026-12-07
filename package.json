@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "altcha": "^3.8.0",
+    "altcha-lib": "^2.10.0",
     "gsap": "^3.12.7",
     "lenis": "^1.2.3",
     "next": "^15.3.2",

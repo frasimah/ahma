@@ -360,7 +360,7 @@ export function SmoothScrollProvider() {
       animateStaggerGroup('.method__cards', '.method__card', { y: 24, stagger: 0.08 });
       animateStaggerGroup(
         '.contact',
-        '.contact__eyebrow-col, .contact__title, .contact-form__field, .contact-form__consent, .contact-form__actions, .contact-links__row',
+        '.contact__eyebrow-col, .contact__title, .contact-form__field, .contact-form__consent, .contact-form__captcha, .contact-form__actions, .contact-links__row',
         { y: 18, stagger: 0.05 },
       );
       animateStaggerGroup('.method-principles', '.method-principle', { y: 26, stagger: 0.09 });

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { verifyAltchaPayload } from '@/lib/altcha';
 import { isStrapiConfigured } from '@/lib/strapi';
 
 interface ContactPayload {
@@ -7,6 +8,7 @@ interface ContactPayload {
   email?: string;
   comment?: string;
   consent?: boolean;
+  altcha?: string;
   sourcePage?: string;
 }
 
@@ -23,10 +25,14 @@ export async function POST(request: Request) {
   const email = (body.email || '').trim();
   const comment = (body.comment || '').trim();
   const consent = Boolean(body.consent);
+  const altcha = typeof body.altcha === 'string' ? body.altcha.trim() : '';
   const phoneDigits = (phone.match(/\d/g) || []).length;
 
   if (!name) {
-    return NextResponse.json({ ok: false, field: 'name', error: 'Пожалуйста, укажите имя.' }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, field: 'name', error: 'Пожалуйста, укажите имя.' },
+      { status: 400 },
+    );
   }
   if (!phone || phoneDigits < 7) {
     return NextResponse.json(
@@ -46,6 +52,28 @@ export async function POST(request: Request) {
         ok: false,
         field: 'consent',
         error: 'Необходимо подтвердить согласие на обработку персональных данных.',
+      },
+      { status: 400 },
+    );
+  }
+  if (!altcha) {
+    return NextResponse.json(
+      {
+        ok: false,
+        field: 'altcha',
+        error: 'Пожалуйста, подтвердите, что вы не робот.',
+      },
+      { status: 400 },
+    );
+  }
+
+  const verification = await verifyAltchaPayload(altcha);
+  if (!verification.verified) {
+    return NextResponse.json(
+      {
+        ok: false,
+        field: 'altcha',
+        error: 'Проверка безопасности не пройдена или устарела. Попробуйте ещё раз.',
       },
       { status: 400 },
     );
