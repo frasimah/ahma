@@ -71,6 +71,7 @@ export function SmoothScrollProvider() {
       lenis.scrollTo(href === '#top' ? 0 : (dest as HTMLElement), {
         offset: href === '#top' ? 0 : -88,
       });
+      window.setTimeout(() => ScrollTrigger.refresh(), 60);
     };
 
     document.addEventListener('click', handleAnchorClick);
@@ -174,6 +175,7 @@ export function SmoothScrollProvider() {
               const p = self.progress;
               header?.classList.toggle('is-dark-ink', p > 0.16);
               soundBtn?.classList.toggle('is-dark', p > 0.16);
+              soundBtn?.classList.toggle('is-hidden', p >= 0.88);
             },
           },
         });
@@ -230,15 +232,17 @@ export function SmoothScrollProvider() {
 
         ScrollTrigger.create({
           trigger: scrollTrack,
-          start: 'bottom 80px',
+          start: 'bottom bottom',
           onEnter: () => {
             header?.classList.add('is-scrolled', 'is-dark-ink');
+            soundBtn?.classList.add('is-hidden');
             if (heroMorphImg && 'pause' in heroMorphImg && typeof heroMorphImg.pause === 'function') {
               heroMorphImg.pause();
             }
           },
           onLeaveBack: () => {
             header?.classList.remove('is-scrolled');
+            soundBtn?.classList.remove('is-hidden');
             if (heroMorphImg && 'play' in heroMorphImg && typeof heroMorphImg.play === 'function') {
               heroMorphImg.play().catch(() => {});
             }
@@ -275,15 +279,14 @@ export function SmoothScrollProvider() {
       if (pageEntranceTargets.length) {
         gsap.fromTo(
           pageEntranceTargets,
-          { y: 24, opacity: 0, force3D: true },
+          { y: 18, force3D: true },
           {
             y: 0,
-            opacity: 1,
-            duration: 0.9,
-            stagger: 0.09,
+            duration: 0.7,
+            stagger: 0.07,
             ease: 'power3.out',
             force3D: true,
-            clearProps: 'opacity,transform',
+            clearProps: 'transform',
           },
         );
       }
@@ -361,7 +364,7 @@ export function SmoothScrollProvider() {
       animateStaggerGroup(
         '.contact',
         '.contact__eyebrow-col, .contact__title, .contact-form__field, .contact-form__consent, .contact-form__captcha, .contact-form__actions, .contact-links__row',
-        { y: 18, stagger: 0.05 },
+        { y: 16, duration: 0.55, stagger: 0.03, start: 'top 98%', noOpacity: true },
       );
       animateStaggerGroup('.method-principles', '.method-principle', { y: 26, stagger: 0.09 });
       animateStaggerGroup(
@@ -383,7 +386,13 @@ export function SmoothScrollProvider() {
         y: 20,
         stagger: 0.07,
       });
-      animateStaggerGroup('.ahmadom-section', '.ahmadom-block', { y: 22, stagger: 0.1 });
+      animateStaggerGroup('.ahmadom-section', '.ahmadom-block', {
+        y: 18,
+        duration: 0.6,
+        stagger: 0.06,
+        start: 'top 96%',
+        noOpacity: true,
+      });
     });
 
     const syncScroll = () => {

@@ -263,7 +263,7 @@ section[id] {
 .nav-drawer {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 80;
   pointer-events: none;
   visibility: hidden;
 }
@@ -425,14 +425,14 @@ section[id] {
 }
 
 .intro__editorial {
-  width: min(1180px, 100%);
+  width: min(960px, 100%);
   margin-inline: auto;
 }
 
 .intro__thumb-slot {
   width: clamp(210px, 19.583vw, 376px);
   aspect-ratio: 376 / 200;
-  margin-left: 13.135%;
+  margin-left: 14%;
   margin-bottom: clamp(20px, 1.56vw, 30px);
 }
 
@@ -449,7 +449,7 @@ section[id] {
 
 .intro__headline-lead {
   display: block;
-  margin-left: 13.135%;
+  margin-left: 14%;
 }
 
 /* Morphing Hero Frame */
@@ -557,6 +557,11 @@ section[id] {
 .hero-sound-btn.is-dark:hover {
   background-color: rgba(247, 242, 238, 0.98);
   border-color: rgba(53, 49, 49, 0.45);
+}
+
+.hero-sound-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hero-sound-btn.is-dark .hero-sound-btn__dot {
@@ -1200,7 +1205,7 @@ section[id] {
   position: fixed;
   left: var(--gutter);
   bottom: 24px;
-  z-index: 90;
+  z-index: 50;
   width: min(440px, calc(100vw - 2 * var(--gutter)));
   background-color: rgba(247, 242, 238, 0.96);
   backdrop-filter: blur(12px);
